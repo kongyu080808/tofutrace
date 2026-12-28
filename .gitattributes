@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.png binary
+*.gif binary
+*.zip binary
+docs/index.html linguist-generated=true
+examples/*.dxf linguist-generated=true

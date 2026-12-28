@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>TofuTrace — Glyph coverage</title>
+<link rel="icon" href="data:,">
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path fill="#ff542b" fill-rule="evenodd" d="M1 6h29v29H1zM8 13v15h15V13z"/>
+      <path stroke="currentColor" stroke-width="2.4" d="M9 1h6m4 0h6m4 0h6v6m0 4v6m0 4v6"/>
+    </svg>TofuTrace
+  </div>
+  <span id="local"></span>
+  <div id="demoStrip"></div>
+  <div class="actions">
+    <button id="lang"></button>
+    <button id="demo"></button>
+    <button id="export" class="dark" disabled></button>
+  </div>
+</header>
+<div id="error" role="alert" hidden></div>
+<div class="body">
+  <aside>
+    <div class="section">
+      <h2 id="stackTitle"></h2>
+      <div id="fonts"></div>
+      <button class="drop" id="addFont"></button>
+      <input id="fontFile" type="file" multiple accept=".ttf,.otf,.ttc,.otc,.woff,.woff2,.fnt" hidden>
+      <div id="optimize"></div>
+    </div>
+    <div class="section">
+      <h2 id="catTitle"></h2>
+      <div id="texts"></div>
+      <button class="drop" id="addText"></button>
+      <input id="textFile" type="file" multiple accept=".txt,.json,.csv,.tsv,.arb" hidden>
+      <button class="link" id="paste"></button>
+      <div class="line"><input type="checkbox" id="skip"><label for="skip" id="skipLabel"></label></div>
+      <div id="baseline"></div>
+      <input id="baselineFile" type="file" accept=".json" hidden>
+    </div>
+    <button id="clear" class="subtle"></button>
+  </aside>
+  <main>
+    <div id="summary" aria-live="polite"></div>
+    <div class="work">
+      <div class="matrix">
+        <div id="tools"></div>
+        <div id="grid"></div>
+        <div id="pager"></div>
+      </div>
+      <section id="detail"></section>
+    </div>
+    <div id="notice"></div>
+  </main>
+</div>
+<dialog id="modal"></dialog>
+<div id="drag" hidden></div>
+<div id="status" role="status" hidden></div>
+<noscript>TofuTrace needs JavaScript to inspect local fonts.</noscript>
+<!-- LICENSES -->
+<script type="module">/* APP */</script>
+</body>
+</html>

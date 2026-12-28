@@ -1,0 +1,49 @@
+name: TofuTrace
+description: Check a font stack against localized strings and summarize missing glyphs.
+branding:
+  icon: type
+  color: orange
+inputs:
+  fonts:
+    description: Font files in priority order, one per line, primary first.
+    required: true
+  catalogues:
+    description: UTF-8 translation or text files, one per line.
+    required: true
+  baseline:
+    description: Optional previous JSON report. Only newly missing characters fail.
+    required: false
+    default: ''
+  column:
+    description: Optional CSV or TSV value column.
+    required: false
+    default: ''
+  skip-placeholders:
+    description: Ignore simple interpolation tokens.
+    required: false
+    default: 'false'
+  fail-on-missing:
+    description: Return a non-zero exit code for coverage gaps.
+    required: false
+    default: 'true'
+outputs:
+  result:
+    description: "Exit code as a string. 0 passed, 1 differences, 2 incomplete or failed."
+    value: ${{ steps.review.outputs.result }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        package-manager-cache: false
+    - id: review
+      shell: bash
+      env:
+        REVIEW_FONTS: ${{ inputs['fonts'] }}
+        REVIEW_CATALOGUES: ${{ inputs['catalogues'] }}
+        REVIEW_BASELINE: ${{ inputs['baseline'] }}
+        REVIEW_COLUMN: ${{ inputs['column'] }}
+        REVIEW_SKIP_PLACEHOLDERS: ${{ inputs['skip-placeholders'] }}
+        REVIEW_FAIL_ON_MISSING: ${{ inputs['fail-on-missing'] }}
+      run: node "$GITHUB_ACTION_PATH/scripts/action.mjs"

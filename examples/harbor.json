@@ -1,0 +1,24 @@
+{
+  "en": {
+    "trip": "East Pier 07",
+    "gate": "Boarding now",
+    "fare": "Day ticket",
+    "action": "Get a pass"
+  },
+  "zh": {
+    "route": "灯塔夜航",
+    "map": "港口地图",
+    "gate": "登船入口",
+    "stop": "下一站：白鲸岛",
+    "offer": "★ 夜航通票",
+    "notice": "请在灯塔下等候"
+  },
+  "ja": {
+    "route": "灯台めぐり",
+    "gate": "乗り場",
+    "fare": "一日券",
+    "map": "港の地図",
+    "notice": "白い鯨を見る",
+    "offer": "★ おすすめ"
+  }
+}
