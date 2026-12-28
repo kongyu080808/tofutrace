@@ -16,6 +16,8 @@ with sync_playwright() as p, TemporaryDirectory() as folder:
     page.on("pageerror", lambda err: problems.append(str(err)))
     page.on("request", lambda req: problems.append(req.url) if req.url.startswith("http") else None)
     page.goto((root / "dist/index.html").as_uri(), wait_until="networkidle")
+    expect(page.locator(".source")).to_have_attribute("href", "https://github.com/kongyu080808/tofutrace")
+    expect(page.locator("meta[property='og:image']")).to_have_attribute("content", "https://kongyu080808.github.io/tofutrace/share.png")
     expect(page.locator(".tile")).to_have_count(65)
     expect(page.locator(".missing.tile")).to_have_count(6)
     expect(page.locator(".ref")).to_have_count(3)

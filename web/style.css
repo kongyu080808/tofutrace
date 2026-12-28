@@ -1,3 +1,23 @@
+.source {
+  color: inherit;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px;
+  border-radius: 6px;
+}
+.source:hover { background: #e8e8df; }
+.source:hover svg { fill: #ff532d; stroke: #ff532d; }
+@media(max-width:730px) {
+  .source svg { display: none; }
+  .source { padding: 6px 4px; font-size: 11px; }
+}
+@media(max-width:420px) {
+  .source svg { display: block; width: 15px; }
+  .source span { display: none; }
+}
 @font-face {
   font-family: Manrope;
   src: url(data:font/woff2;base64,MANROPE);

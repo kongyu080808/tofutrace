@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>TofuTrace — Glyph coverage</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="Trace missing glyphs to translation keys and find the lightest fallback stack. Run in your browser or in CI.">
+<link rel="canonical" href="https://kongyu080808.github.io/tofutrace/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TofuTrace — Find missing glyphs in your translations">
+<meta property="og:description" content="Trace missing glyphs to translation keys and find the lightest fallback stack. Run in your browser or in CI.">
+<meta property="og:url" content="https://kongyu080808.github.io/tofutrace/">
+<meta property="og:image" content="https://kongyu080808.github.io/tofutrace/share.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Six missing glyphs in a multilingual app, including a character used by three translation keys.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23ff532d' fill-rule='evenodd' d='M1 6h29v29H1zM8 13v15h15V13z'/%3E%3C/svg%3E">
 <style>/* STYLE */</style>
 </head>
 <body>
@@ -20,6 +31,10 @@
   <div id="demoStrip"></div>
   <div class="actions">
     <button id="lang"></button>
+    <a class="source" href="https://github.com/kongyu080808/tofutrace" target="_blank" rel="noopener noreferrer" aria-label="TofuTrace on GitHub">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="M12 2l3 6.5 7 .8-5.2 5 1.4 7.2L12 18l-6.2 3.5 1.4-7.2-5.2-5 7-.8z"/></svg>
+      <span>GitHub</span>
+    </a>
     <button id="demo"></button>
     <button id="export" class="dark" disabled></button>
   </div>
